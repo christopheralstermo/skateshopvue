@@ -13,7 +13,7 @@ export default {
 
 <template>
   <select 
-      id="theDropDown" 
+      class="theDropDown" 
       :value="modelValue" 
       @change="$emit('update:modelValue', $event.target.value)"
   >
@@ -23,5 +23,4 @@ export default {
 </template>
 
 <style scoped>
-
 </style>

@@ -10,23 +10,25 @@ export default {
       type: Function,
       required: true,
     },
+    customClass: {
+      type: String,
+      required: true,
+    },
   },
 }
 </script>
 
 <template>
-  <div id="theItems"
-       v-for="item in categories"
-       @mouseover="theColor(item)"
-       @click="navigate()"
-  >
-    {{item}}
-  </div>
+    <div
+        :class="customClass"
+        v-for="item in categories"
+        @mouseover="theColor(item)"
+        @click="this.$router.push(`/${item}`)"
+    >
+      {{item}}
+    </div>
 </template>
 
 <style scoped>
-#theItems{
-  font-size: 80px;
-  padding: 30px;
-}
+
 </style>

@@ -9,6 +9,7 @@ import maleSkaterBoardImage from "../images/maleskate/maleskateboard.jpg";
 import FPDropDown from "../components/FrontPageComps/FrontPageDropDown.vue";
 import FPItems from "../components/FrontPageComps/FrontPageItems.vue";
 import FPImage from "../components/FrontPageComps/FrontPageImage.vue";
+
 export default {
   name: "FrontPage",
   components: {FPDropDown, FPItems, FPImage},
@@ -50,7 +51,7 @@ export default {
           this.maleSkaterImage = this.maleSkaterBoardImage;
         break;
       }
-    }
+    },
   },
   
   computed: {
@@ -60,46 +61,85 @@ export default {
 
 <template>
 
-  <div style="display: flex; place-items: center; font-size: 50px;">
-    <div>
-      <FPDropDown v-model="gender"/>
-      <FPItems 
-          :categories="categories" 
-          :theColor="theColor"
-      />
-    </div>
-
-    <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
-      <h1 id="frontPageH1" style="font-size: 100px; margin-bottom: -100px">Skateshop</h1>
-      <div id="FrontPageContent">
+  <div class="frontPageContainer">
+          
+      <div class="genderChoiceAndItems">
+        <FPDropDown v-model="gender"/>
+        <FPItems
+            :custom-class="'theItems'"
+            :categories="categories" 
+            :theColor="theColor"
+        />
+      </div>
+    
+    <div class="headerAndImage">
+      
+      <h1 class="frontPageH1">Skateshop</h1>
+      
+      <div class="FrontPageContent">
         <FPImage
             :image2="femaleSkaterImage"
             :image1="maleSkaterImage"
             :model-value="gender"
-            style="max-width: 100%;"
         />
       </div>
+      
     </div>
-  </div>         
+  
+  </div>
           
     
 </template>
 
 <style scoped>
 
-  #FrontPageContent {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    width: 100%;
+  body {
+    min-width: 700px;
+    margin: 0;
+    padding: 0;
   }
   
-  #theItems{
+
+  .frontPageContainer{
+    display: grid;
+    grid-template-columns: repeat(2, 50%);
+  }
+
+  .genderChoiceAndItems{
+    margin-left: 30%;
+    text-align: center;
     font-size: 60px;
+    width: 300px;
+  }
+
+  
+  .theDropDown{
+    font-size: 50px;
+    margin: 40px 250px 0px 0;
   }
   
-   
+  .frontPageH1{
+    font-size: 70px;
+    margin-bottom: 30px;
+    text-align: left;
+  }
+  
+  :deep(.theItems){
+    margin: 35px 0 0 0;
+    border: solid;
+    height: 100px;
+  }
+  
+  :deep(.theItems):hover{
+    background-color: aqua;
+    box-shadow: gray 10px 20px 20px 3px;
+  }
+  
+  .skaterImage {
+    height: 650px;
+    box-shadow: 10px 20px 20px 10px;
+  }
   
   
+
 </style>

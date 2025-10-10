@@ -21,8 +21,8 @@ export default {
 </script>
 
 <template>
-  <img v-if="modelValue === 'male'" :src="image1" alt="Male Skater">
-  <img v-else-if="modelValue === 'female'" :src="image2" alt="Female Skater">
+  <img class="skaterImage" v-if="modelValue === 'male'" :src="image1" alt="Male Skater">
+  <img class="skaterImage" v-else-if="modelValue === 'female'" :src="image2" alt="Female Skater">
 </template>
 <style scoped>
 
